@@ -1,0 +1,1242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="My WEB110 learning experience and an interactive drawing tool connecting design and code.">
+
+    <title>WEB110 | Creative Portfolio</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* =================================
+           WEB110 - INTRODUCTION
+           ================================= */
+
+        .learning-intro {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 85px 35px 55px;
+        }
+
+        .learning-intro h1 {
+            font-size: clamp(55px, 7vw, 95px);
+            margin: 12px 0 20px;
+        }
+
+        .learning-intro > p:last-child {
+            max-width: 680px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+
+        /* =================================
+           LEARNING REFLECTION
+           ================================= */
+
+        .reflection-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 35px 100px;
+        }
+
+        .reflection-layout {
+            display: grid;
+            grid-template-columns: 32% 1fr;
+            gap: 90px;
+            border-top: 1px solid var(--line);
+            padding-top: 45px;
+        }
+
+        .reflection-heading h2 {
+            font-size: clamp(43px, 5vw, 65px);
+            margin: 15px 0;
+        }
+
+        .reflection-content p {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 2;
+            margin: 0 0 25px;
+        }
+
+        .reflection-content .reflection-highlight {
+            color: var(--text);
+            font-family: var(--heading-font);
+            font-size: clamp(27px, 3.5vw, 40px);
+            line-height: 1.25;
+            font-weight: 500;
+            margin: 35px 0;
+        }
+
+
+        /* =================================
+           DESIGN MEETS CODE
+           ================================= */
+
+        .connection-section {
+            background: var(--paper);
+            padding: 90px 35px;
+        }
+
+        .connection-inner {
+            max-width: 1130px;
+            margin: 0 auto;
+        }
+
+        .connection-inner h2 {
+            font-size: clamp(48px, 6vw, 75px);
+            margin: 15px 0 25px;
+        }
+
+        .connection-inner > p:last-child {
+            max-width: 720px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        .connection-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+            margin: 35px 0;
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .connection-keywords .plus {
+            font-family: var(--heading-font);
+            font-size: 27px;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+
+        /* =================================
+           MINI ILLUSTRATOR
+           ================================= */
+
+        .drawing-section {
+            padding: 90px 35px 110px;
+        }
+
+        .drawing-inner {
+            max-width: 1130px;
+            margin: 0 auto;
+        }
+
+        .drawing-intro {
+            max-width: 730px;
+            margin-bottom: 35px;
+        }
+
+        .drawing-intro h2 {
+            font-size: clamp(48px, 6vw, 75px);
+            margin: 12px 0 20px;
+        }
+
+        .drawing-intro > p:last-child {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .drawing-app {
+            background: var(--paper);
+            border: 1px solid var(--line);
+        }
+
+        .drawing-toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 18px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .tool-button,
+        .action-button {
+            padding: 10px 15px;
+            border: 1px solid var(--line);
+            background: white;
+            color: var(--text);
+            font-family: var(--body-font);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tool-button:hover,
+        .action-button:hover {
+            border-color: var(--accent);
+        }
+
+        .tool-button.active {
+            background: var(--text);
+            color: white;
+            border-color: var(--text);
+        }
+
+        .toolbar-divider {
+            width: 1px;
+            height: 30px;
+            background: var(--line);
+            margin: 0 5px;
+        }
+
+        .tool-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        #drawingColor {
+            width: 40px;
+            height: 36px;
+            padding: 2px;
+            background: white;
+            border: 1px solid var(--line);
+            cursor: pointer;
+        }
+
+        #drawingSize {
+            width: 90px;
+            accent-color: var(--accent);
+        }
+
+        #sizeValue {
+            min-width: 27px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .drawing-canvas-wrap {
+            padding: 22px;
+            background: #eeeae4;
+        }
+
+        #drawingCanvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            background: white;
+            border: 1px solid var(--line);
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .drawing-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 18px 22px;
+        }
+
+        #drawingStatus {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .drawing-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .save-button {
+            background: var(--text);
+            border-color: var(--text);
+            color: white;
+        }
+
+        .save-button:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .drawing-note {
+            max-width: 760px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            margin-top: 25px;
+        }
+
+
+        /* =================================
+           RESPONSIVE
+           ================================= */
+
+        @media (max-width: 800px) {
+
+            .reflection-layout {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .learning-intro,
+            .reflection-section {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .connection-section,
+            .drawing-section {
+                padding: 65px 20px;
+            }
+
+            .drawing-toolbar {
+                gap: 8px;
+            }
+
+            .toolbar-divider {
+                display: none;
+            }
+
+            .drawing-canvas-wrap {
+                padding: 10px;
+            }
+
+            .drawing-bottom {
+                padding: 15px 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .tool-button,
+            .action-button {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <div class="header-inner">
+
+            <a class="site-logo" href="index.html">
+                Creative Portfolio<span>.</span>
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="projects.html">My Projects</a>
+                <a href="web110.html" aria-current="page">WEB110</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="learning-intro">
+
+            <p class="eyebrow">
+                WEB DEVELOPMENT / 2026
+            </p>
+
+            <h1>
+                Learning to <em>code.</em>
+            </h1>
+
+            <p>
+                My experience in WEB110 helped me understand
+                how websites work and how technical knowledge
+                can be connected with creativity and design.
+            </p>
+
+        </section>
+
+
+        <!-- PERSONAL REFLECTION -->
+
+        <section class="reflection-section">
+
+            <div class="reflection-layout">
+
+                <div class="reflection-heading">
+
+                    <p class="eyebrow">
+                        MY LEARNING EXPERIENCE
+                    </p>
+
+                    <h2>
+                        What I <em>learned.</em>
+                    </h2>
+
+                </div>
+
+                <div class="reflection-content">
+
+                    <p>
+                        Throughout this course, I learned
+                        the fundamentals of web development,
+                        especially the theory behind HTML
+                        and how websites work.
+                    </p>
+
+                    <p>
+                        We explored different topics, including
+                        website security, databases, multimedia
+                        integration, and how different elements
+                        can be used to create a functional website.
+                        We also studied JavaScript, one of the
+                        last topics covered in class, which allows
+                        us to add interactivity and make websites
+                        more dynamic.
+                    </p>
+
+                    <p>
+                        The practical assignments were especially
+                        helpful to me. They gave me the opportunity
+                        to apply what I was learning, understand
+                        the concepts better, and gradually connect
+                        different ideas.
+                    </p>
+
+                    <p>
+                        One of the most interesting parts of this
+                        course was discovering the connection
+                        between programming and graphic design.
+                        At first, they seemed like two separate
+                        areas, but as I practiced, I started
+                        to understand how they can work together.
+                    </p>
+
+                    <p class="reflection-highlight">
+                        This course helped me build a bridge
+                        between design and code.
+                    </p>
+
+                    <p>
+                        I now see how creativity and technical
+                        knowledge can complement each other
+                        to create something both functional
+                        and visually appealing.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONNECTION BETWEEN DESIGN AND CODE -->
+
+        <section class="connection-section">
+
+            <div class="connection-inner">
+
+                <p class="eyebrow">
+                    CONNECTING TWO CREATIVE WORLDS
+                </p>
+
+                <h2>
+                    Design meets <em>code.</em>
+                </h2>
+
+                <div class="connection-keywords">
+
+                    <span>Graphic Design</span>
+                    <span class="plus">+</span>
+                    <span>Web Development</span>
+                    <span class="plus">=</span>
+                    <span>Interactive Creativity</span>
+
+                </div>
+
+                <p>
+                    Graphic design focuses on visual communication,
+                    while web development makes it possible
+                    to organize and present those ideas online.
+                    By combining both, I can create projects
+                    that are visually interesting and interactive.
+                    The drawing tool below is a small example
+                    of how these two areas can work together.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MINI ILLUSTRATOR -->
+
+        <section class="drawing-section">
+
+            <div class="drawing-inner">
+
+                <div class="drawing-intro">
+
+                    <p class="eyebrow">
+                        INTERACTIVE WEB PROJECT
+                    </p>
+
+                    <h2>
+                        Mini <em>Illustrator.</em>
+                    </h2>
+
+                    <p>
+                        Inspired by my experience with
+                        Adobe Illustrator, I created this
+                        simple drawing tool using HTML,
+                        CSS, JavaScript, and SVG.
+
+                        Choose a drawing tool, select
+                        a color, and experiment with
+                        lines and shapes.
+                    </p>
+
+                </div>
+
+                <div class="drawing-app">
+
+                    <!-- TOOLBAR -->
+
+                    <div class="drawing-toolbar"
+                         role="toolbar"
+                         aria-label="Drawing tools">
+
+                        <button type="button"
+                                class="tool-button active"
+                                data-tool="pencil"
+                                aria-pressed="true">
+                            Pencil
+                        </button>
+
+                        <button type="button"
+                                class="tool-button"
+                                data-tool="pen"
+                                aria-pressed="false">
+                            Pen Tool
+                        </button>
+
+                        <button type="button"
+                                class="tool-button"
+                                data-tool="rectangle"
+                                aria-pressed="false">
+                            Rectangle
+                        </button>
+
+                        <button type="button"
+                                class="tool-button"
+                                data-tool="ellipse"
+                                aria-pressed="false">
+                            Ellipse
+                        </button>
+
+                        <span class="toolbar-divider"></span>
+
+                        <label for="drawingColor"
+                               class="tool-label">
+                            Color
+                        </label>
+
+                        <input type="color"
+                               id="drawingColor"
+                               value="#842c43"
+                               aria-label="Drawing color">
+
+                        <label for="drawingSize"
+                               class="tool-label">
+                            Size
+                        </label>
+
+                        <input type="range"
+                               id="drawingSize"
+                               min="1"
+                               max="15"
+                               value="4">
+
+                        <span id="sizeValue">
+                            4 px
+                        </span>
+
+                    </div>
+
+                    <!-- SVG CANVAS -->
+
+                    <div class="drawing-canvas-wrap">
+
+                        <svg id="drawingCanvas"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewBox="0 0 800 450"
+                             role="img"
+                             aria-label="Interactive drawing canvas">
+
+                            <rect width="800"
+                                  height="450"
+                                  fill="#ffffff"
+                                  pointer-events="none">
+                            </rect>
+
+                        </svg>
+
+                    </div>
+
+                    <!-- ACTION BUTTONS -->
+
+                    <div class="drawing-bottom">
+
+                        <p id="drawingStatus"
+                           role="status"
+                           aria-live="polite">
+                            Pencil: click and drag to draw.
+                        </p>
+
+                        <div class="drawing-actions">
+
+                            <button type="button"
+                                    class="action-button"
+                                    id="finishPath">
+                                Finish Path
+                            </button>
+
+                            <button type="button"
+                                    class="action-button"
+                                    id="undoDrawing">
+                                Undo
+                            </button>
+
+                            <button type="button"
+                                    class="action-button"
+                                    id="clearDrawing">
+                                Clear
+                            </button>
+
+                            <button type="button"
+                                    class="action-button save-button"
+                                    id="saveDrawing">
+                                Save SVG
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="drawing-note">
+                    This mini application uses JavaScript
+                    to respond to user actions and SVG
+                    to create vector shapes.
+
+                    The Pencil allows freehand drawing,
+                    the Pen Tool connects points with
+                    straight lines, and the Rectangle
+                    and Ellipse tools create geometric shapes.
+                    The finished artwork can be saved as
+                    an SVG file.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <p>
+            CREATIVE PORTFOLIO / WEB110 FINAL PROJECT
+        </p>
+
+        <p>
+            DESIGN & DEVELOPMENT
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+    "use strict";
+
+    const svg = document.getElementById("drawingCanvas");
+
+    const colorInput =
+        document.getElementById("drawingColor");
+
+    const sizeInput =
+        document.getElementById("drawingSize");
+
+    const sizeValue =
+        document.getElementById("sizeValue");
+
+    const statusText =
+        document.getElementById("drawingStatus");
+
+    const svgNamespace =
+        "http://www.w3.org/2000/svg";
+
+    const canvasWidth = 800;
+    const canvasHeight = 450;
+
+    let activeTool = "pencil";
+    let drawing = false;
+    let currentShape = null;
+    let startPoint = null;
+    let activePointerId = null;
+
+    let penPoints = [];
+    let penPath = null;
+
+    const history = [];
+
+
+    /* GET POINTER POSITION */
+
+    function getPosition(event) {
+
+        const rect = svg.getBoundingClientRect();
+
+        return {
+            x: Math.max(
+                0,
+                Math.min(
+                    canvasWidth,
+                    (event.clientX - rect.left) *
+                    canvasWidth / rect.width
+                )
+            ),
+
+            y: Math.max(
+                0,
+                Math.min(
+                    canvasHeight,
+                    (event.clientY - rect.top) *
+                    canvasHeight / rect.height
+                )
+            )
+        };
+    }
+
+
+    /* CREATE SVG SHAPE */
+
+    function createShape(type) {
+
+        const shape = document.createElementNS(
+            svgNamespace,
+            type
+        );
+
+        shape.setAttribute(
+            "stroke",
+            colorInput.value
+        );
+
+        shape.setAttribute(
+            "stroke-width",
+            sizeInput.value
+        );
+
+        shape.setAttribute(
+            "stroke-linecap",
+            "round"
+        );
+
+        shape.setAttribute(
+            "stroke-linejoin",
+            "round"
+        );
+
+        shape.setAttribute("fill", "none");
+
+        shape.setAttribute(
+            "pointer-events",
+            "none"
+        );
+
+        svg.appendChild(shape);
+
+        return shape;
+    }
+
+
+    /* SELECT DRAWING TOOL */
+
+    document.querySelectorAll("[data-tool]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                stopDrawing();
+                finishPenPath();
+
+                activeTool = button.dataset.tool;
+
+                document.querySelectorAll("[data-tool]")
+                    .forEach(item => {
+
+                        const selected =
+                            item === button;
+
+                        item.classList.toggle(
+                            "active",
+                            selected
+                        );
+
+                        item.setAttribute(
+                            "aria-pressed",
+                            String(selected)
+                        );
+                    });
+
+                const instructions = {
+
+                    pencil:
+                        "Pencil: click and drag to draw.",
+
+                    pen:
+                        "Pen Tool: click to add points, then select Finish Path.",
+
+                    rectangle:
+                        "Rectangle: click and drag to create a rectangle.",
+
+                    ellipse:
+                        "Ellipse: click and drag to create an ellipse."
+                };
+
+                statusText.textContent =
+                    instructions[activeTool];
+            });
+        });
+
+
+    /* BRUSH SIZE */
+
+    sizeInput.addEventListener("input", () => {
+
+        sizeValue.textContent =
+            sizeInput.value + " px";
+    });
+
+
+    /* PEN TOOL */
+
+    function updatePenPath() {
+
+        if (!penPath || penPoints.length === 0) {
+            return;
+        }
+
+        const pathData = penPoints
+            .map((point, index) => {
+
+                const command =
+                    index === 0 ? "M" : "L";
+
+                return command + " " +
+                       point.x + " " +
+                       point.y;
+            })
+            .join(" ");
+
+        penPath.setAttribute("d", pathData);
+    }
+
+    function addPenPoint(point) {
+
+        if (!penPath) {
+            penPath = createShape("path");
+        }
+
+        penPoints.push(point);
+
+        updatePenPath();
+
+        statusText.textContent =
+            "Pen Tool: " +
+            penPoints.length +
+            " point(s). Select Finish Path when done.";
+    }
+
+    function finishPenPath() {
+
+        if (penPath) {
+
+            if (penPoints.length > 1) {
+
+                history.push(penPath);
+
+            } else {
+
+                penPath.remove();
+            }
+        }
+
+        penPath = null;
+        penPoints = [];
+    }
+
+    document.getElementById("finishPath")
+        .addEventListener("click", () => {
+
+            finishPenPath();
+
+            statusText.textContent =
+                "Path finished. Start another drawing!";
+        });
+
+
+    /* START DRAWING */
+
+    svg.addEventListener("pointerdown", event => {
+
+        if (event.pointerType === "mouse" &&
+            event.button !== 0) {
+            return;
+        }
+
+        const point = getPosition(event);
+
+        if (activeTool === "pen") {
+
+            addPenPoint(point);
+            return;
+        }
+
+        if (drawing) {
+            return;
+        }
+
+        drawing = true;
+        activePointerId = event.pointerId;
+        startPoint = point;
+
+        const shapeType = {
+
+            pencil: "path",
+            rectangle: "rect",
+            ellipse: "ellipse"
+
+        }[activeTool];
+
+        currentShape = createShape(shapeType);
+
+        if (activeTool === "pencil") {
+
+            currentShape.setAttribute(
+                "d",
+                "M " + point.x + " " + point.y +
+                " L " + point.x + " " + point.y
+            );
+
+        } else if (activeTool === "rectangle") {
+
+            currentShape.setAttribute("x", point.x);
+            currentShape.setAttribute("y", point.y);
+            currentShape.setAttribute("width", 0);
+            currentShape.setAttribute("height", 0);
+
+        } else if (activeTool === "ellipse") {
+
+            currentShape.setAttribute("cx", point.x);
+            currentShape.setAttribute("cy", point.y);
+            currentShape.setAttribute("rx", 0);
+            currentShape.setAttribute("ry", 0);
+        }
+
+        svg.setPointerCapture(event.pointerId);
+    });
+
+
+    /* MOVE POINTER */
+
+    svg.addEventListener("pointermove", event => {
+
+        if (!drawing ||
+            !currentShape ||
+            event.pointerId !== activePointerId) {
+            return;
+        }
+
+        const point = getPosition(event);
+
+        if (activeTool === "pencil") {
+
+            const previous =
+                currentShape.getAttribute("d");
+
+            currentShape.setAttribute(
+                "d",
+                previous + " L " +
+                point.x + " " + point.y
+            );
+        }
+
+        if (activeTool === "rectangle") {
+
+            const x = Math.min(
+                startPoint.x,
+                point.x
+            );
+
+            const y = Math.min(
+                startPoint.y,
+                point.y
+            );
+
+            const width = Math.abs(
+                point.x - startPoint.x
+            );
+
+            const height = Math.abs(
+                point.y - startPoint.y
+            );
+
+            currentShape.setAttribute("x", x);
+            currentShape.setAttribute("y", y);
+            currentShape.setAttribute("width", width);
+            currentShape.setAttribute("height", height);
+        }
+
+        if (activeTool === "ellipse") {
+
+            const centerX =
+                (startPoint.x + point.x) / 2;
+
+            const centerY =
+                (startPoint.y + point.y) / 2;
+
+            const radiusX =
+                Math.abs(point.x - startPoint.x) / 2;
+
+            const radiusY =
+                Math.abs(point.y - startPoint.y) / 2;
+
+            currentShape.setAttribute("cx", centerX);
+            currentShape.setAttribute("cy", centerY);
+
+            currentShape.setAttribute("rx", radiusX);
+            currentShape.setAttribute("ry", radiusY);
+        }
+    });
+
+
+    /* FINISH DRAWING */
+
+    function stopDrawing(event) {
+
+        if (!drawing) {
+            return;
+        }
+
+        if (event &&
+            event.pointerId !== activePointerId) {
+            return;
+        }
+
+        drawing = false;
+
+        if (currentShape) {
+
+            history.push(currentShape);
+        }
+
+        if (event &&
+            svg.hasPointerCapture(event.pointerId)) {
+
+            svg.releasePointerCapture(event.pointerId);
+        }
+
+        currentShape = null;
+        startPoint = null;
+        activePointerId = null;
+    }
+
+    svg.addEventListener(
+        "pointerup",
+        stopDrawing
+    );
+
+    svg.addEventListener(
+        "pointercancel",
+        stopDrawing
+    );
+
+
+    /* UNDO LAST ACTION */
+
+    document.getElementById("undoDrawing")
+        .addEventListener("click", () => {
+
+            stopDrawing();
+
+            if (penPath) {
+
+                penPath.remove();
+                penPath = null;
+                penPoints = [];
+
+                statusText.textContent =
+                    "Current Pen Tool path canceled.";
+
+                return;
+            }
+
+            const lastShape = history.pop();
+
+            if (lastShape) {
+
+                lastShape.remove();
+
+                statusText.textContent =
+                    "Last drawing removed.";
+
+            } else {
+
+                statusText.textContent =
+                    "Nothing to undo.";
+            }
+        });
+
+
+    /* CLEAR CANVAS */
+
+    document.getElementById("clearDrawing")
+        .addEventListener("click", () => {
+
+            stopDrawing();
+
+            if (penPath) {
+                penPath.remove();
+                penPath = null;
+                penPoints = [];
+            }
+
+            history.forEach(shape => {
+                shape.remove();
+            });
+
+            history.length = 0;
+
+            statusText.textContent =
+                "Canvas cleared. Ready to draw!";
+        });
+
+
+    /* SAVE SVG */
+
+    document.getElementById("saveDrawing")
+        .addEventListener("click", () => {
+
+            stopDrawing();
+            finishPenPath();
+
+            const copy = svg.cloneNode(true);
+
+            copy.setAttribute(
+                "xmlns",
+                svgNamespace
+            );
+
+            copy.setAttribute("width", "800");
+            copy.setAttribute("height", "450");
+
+            const serializer =
+                new XMLSerializer();
+
+            const svgText =
+                serializer.serializeToString(copy);
+
+            const file = new Blob(
+                [svgText],
+                {
+                    type:
+                        "image/svg+xml;charset=utf-8"
+                }
+            );
+
+            const url =
+                URL.createObjectURL(file);
+
+            const link =
+                document.createElement("a");
+
+            link.href = url;
+
+            link.download =
+                "my-vector-drawing.svg";
+
+            document.body.appendChild(link);
+
+            link.click();
+            link.remove();
+
+            setTimeout(() => {
+                URL.revokeObjectURL(url);
+            }, 1000);
+
+            statusText.textContent =
+                "Your SVG drawing has been saved!";
+        });
+
+
+    /* KEYBOARD SHORTCUT */
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" && penPath) {
+
+            finishPenPath();
+
+            statusText.textContent =
+                "Pen Tool path finished.";
+        }
+    });
+
+    </script>
+
+</body>
+</html>

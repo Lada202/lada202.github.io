@@ -1,0 +1,406 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="A creative portfolio connecting graphic design, digital illustration, and web development.">
+
+    <title>Creative Portfolio | Home</title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap"
+          rel="stylesheet">
+
+    <!-- EXTERNAL CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- HOME PROJECT IMAGE STYLES -->
+
+    <style>
+
+        /* FEATURED PROJECT IMAGES */
+
+        .featured-section .project-image {
+            display: block;
+            position: relative;
+            width: 100%;
+            min-height: 0;
+            aspect-ratio: 4 / 3;
+            padding: 0;
+            overflow: hidden;
+            background: #e6dfd3;
+        }
+
+        .featured-section .project-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s ease-in-out;
+            transform-origin: center;
+        }
+
+        /* PROJECT 01 - ARTEVIVA STUDIO */
+
+        .featured-section .project-image-one img {
+            transform: scale(1);
+        }
+
+        .featured-section .project-image-one:hover img {
+            transform: scale(1.15);
+        }
+
+        /* PROJECT 02 - SOCIAL MEDIA */
+
+        .featured-section .project-image-two img {
+            transform: scale(2);
+        }
+
+        .featured-section .project-image-two:hover img {
+            transform: scale(2.3);
+        }
+
+        /* PROJECT 03 - VECTOR PORTRAIT */
+
+        .featured-section .project-image-three img {
+            transform: scale(1);
+        }
+
+        .featured-section .project-image-three:hover img {
+            transform: scale(1.15);
+        }
+
+        /* KEYBOARD ACCESSIBILITY */
+
+        .featured-section .project-image:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .featured-section .project-image img {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <div class="header-inner">
+
+            <a class="site-logo" href="index.html">
+                Creative Portfolio<span>.</span>
+            </a>
+
+            <nav aria-label="Main navigation">
+
+                <a href="index.html"
+                   aria-current="page">
+                    Home
+                </a>
+
+                <a href="projects.html">
+                    My Projects
+                </a>
+
+                <a href="web110.html">
+                    WEB110
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    GRAPHIC DESIGN & WEB DEVELOPMENT
+                </p>
+
+                <h1>
+                    Design meets <em>code.</em>
+                </h1>
+
+                <p class="hero-description">
+                    A creative portfolio where visual ideas
+                    become digital experiences.
+                </p>
+
+                <a class="text-link"
+                   href="projects.html">
+
+                    EXPLORE MY WORK
+
+                    <span aria-hidden="true">
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+            
+<div class="hero-visual">
+    <img
+        src="images/hero-creative-highres.webp"
+        alt="Creative thinking - graphic design and web development"
+        class="hero-cover">
+</div>
+
+
+    </div>
+
+</div>
+
+        </section>
+
+
+        <!-- FEATURED PROJECTS -->
+
+        <section class="featured-section"
+                 aria-labelledby="featured-heading">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        SELECTED WORK / 2026
+                    </p>
+
+                    <h2 id="featured-heading">
+                        Selected <em>projects.</em>
+                    </h2>
+
+                </div>
+
+                <a class="text-link"
+                   href="projects.html">
+
+                    VIEW ALL PROJECTS
+
+                    <span aria-hidden="true">
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <!-- PROJECT CARDS -->
+
+            <div class="project-grid">
+
+
+                <!-- PROJECT 01: ARTEVIVA STUDIO -->
+
+                <article class="project-card">
+
+                    <a href="projects.html#arteviva"
+                       class="project-image project-image-one"
+                       aria-label="View ArteViva Studio project">
+
+                        <img src="images/arteviva/arteviva-home.webp"
+                             alt="ArteViva Studio WordPress website homepage"
+                             loading="lazy">
+
+                    </a>
+
+                    <div class="project-details">
+
+                        <p class="project-category">
+                            01 / BRAND IDENTITY & WEB DESIGN
+                        </p>
+
+                        <h3>
+                            ArteViva Studio
+                        </h3>
+
+                        <p>
+                            A creative art studio concept
+                            with its own logo and website.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROJECT 02: SOCIAL MEDIA CAMPAIGN -->
+
+                <article class="project-card">
+
+                    <a href="projects.html#social"
+                       class="project-image project-image-two"
+                       aria-label="View Social Media Campaign project">
+
+                        <img src="images/social-media/social-voices-in-color.webp"
+                             alt="Voices in Color Instagram mockup for ArteViva Studio"
+                             loading="lazy">
+
+                    </a>
+
+                    <div class="project-details">
+
+                        <p class="project-category">
+                            02 / GRAPHIC DESIGN
+                        </p>
+
+                        <h3>
+                            Social Media Campaign
+                        </h3>
+
+                        <p>
+                            A collection of Instagram posts
+                            designed in Adobe Illustrator.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROJECT 03: VECTOR PORTRAIT -->
+
+                <article class="project-card">
+
+                    <a href="projects.html#portrait"
+                       class="project-image project-image-three"
+                       aria-label="View Vector Portrait project">
+
+                        <img src="images/vector-portrait/portrait-final.png"
+                             alt="Vector portrait illustration in red, burgundy, pink, and black"
+                             loading="lazy">
+
+                    </a>
+
+                    <div class="project-details">
+
+                        <p class="project-category">
+                            03 / DIGITAL ILLUSTRATION
+                        </p>
+
+                        <h3>
+                            Vector Portrait
+                        </h3>
+
+                        <p>
+                            A vector illustration created
+                            using shapes, layers, and color.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+
+        <section class="about-section">
+
+            <div class="about-heading">
+
+                <p class="eyebrow">
+                    ABOUT THIS PORTFOLIO
+                </p>
+
+                <h2>
+                    Two worlds, <em>one project.</em>
+                </h2>
+
+            </div>
+
+            <div class="about-content">
+
+                <p>
+                    For this project, I wanted to bring together
+                    two different worlds: graphic design and coding.
+
+                    Through graphic design, I can create images,
+                    illustrations, and visual ideas.
+
+                    By learning how to write HTML, CSS,
+                    and JavaScript, I can build a website
+                    to present my work and make it interactive.
+
+                    My goal is to combine these two skills
+                    and show how design and programming
+                    can work together.
+                </p>
+
+                <a class="text-link"
+                   href="web110.html">
+
+                    WHAT I LEARNED IN WEB110
+
+                    <span aria-hidden="true">
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <p>
+            CREATIVE PORTFOLIO / WEB110 FINAL PROJECT
+        </p>
+
+        <p>
+            DESIGN & DEVELOPMENT
+        </p>
+
+    </footer>
+
+</body>
+</html>

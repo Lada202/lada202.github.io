@@ -1,0 +1,735 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Creative projects in branding, graphic design, digital illustration, and web design.">
+
+    <title>My Projects | Creative Portfolio</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+        <div class="header-inner">
+
+            <a class="site-logo" href="index.html">
+                Creative Portfolio<span>.</span>
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="projects.html" aria-current="page">
+                    My Projects
+                </a>
+                <a href="web110.html">WEB110</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- INTRODUCTION -->
+
+        <section class="gallery-intro">
+
+            <p class="eyebrow">
+                SELECTED WORK / 2026
+            </p>
+
+            <h1>
+                My creative <em>projects.</em>
+            </h1>
+
+            <p>
+                A collection of my work in graphic design,
+                digital illustration, and website development.
+                Click on a project to explore the creative
+                process and see the final result.
+            </p>
+
+        </section>
+
+        <!-- MAIN PROJECT GALLERY -->
+
+        <section class="portfolio-gallery"
+                 aria-label="Creative projects">
+
+            <!-- PROJECT 01: ARTEVIVA STUDIO -->
+
+            <article class="gallery-card" id="arteviva">
+
+                <button type="button"
+                        class="gallery-image gallery-arteviva"
+                        data-project="arteviva"
+                        aria-haspopup="dialog"
+                        aria-label="View ArteViva Studio project">
+
+                    <img src="images/arteviva/arteviva-home.webp"
+                         alt="ArteViva Studio website homepage">
+
+                </button>
+
+                <div class="gallery-caption">
+
+                    <div>
+                        <span class="gallery-number">
+                            01 / BRANDING & WEB DESIGN
+                        </span>
+
+                        <h2>ArteViva Studio</h2>
+
+                        <p>Logo Design & WordPress Website</p>
+                    </div>
+
+                    <button type="button"
+                            class="gallery-arrow"
+                            data-project="arteviva"
+                            aria-haspopup="dialog"
+                            aria-label="Open ArteViva Studio">
+                        ↗
+                    </button>
+
+                </div>
+
+            </article>
+
+            <!-- PROJECT 02: SOCIAL MEDIA CAMPAIGN -->
+
+            <article class="gallery-card" id="social">
+
+                <button type="button"
+                        class="gallery-image gallery-social"
+                        data-project="social"
+                        aria-haspopup="dialog"
+                        aria-label="View Social Media Campaign">
+
+                    <img src="images/social-media/social-voices-in-color.webp"
+                         alt="Voices in Color Instagram campaign mockup">
+
+                </button>
+
+                <div class="gallery-caption">
+
+                    <div>
+                        <span class="gallery-number">
+                            02 / GRAPHIC DESIGN
+                        </span>
+
+                        <h2>Social Media Campaign</h2>
+
+                        <p>Instagram Design · Adobe Illustrator</p>
+                    </div>
+
+                    <button type="button"
+                            class="gallery-arrow"
+                            data-project="social"
+                            aria-haspopup="dialog"
+                            aria-label="Open Social Media Campaign">
+                        ↗
+                    </button>
+
+                </div>
+
+            </article>
+
+            <!-- PROJECT 03: VECTOR PORTRAIT -->
+
+            <article class="gallery-card" id="portrait">
+
+                <button type="button"
+                        class="gallery-image gallery-portrait"
+                        data-project="portrait"
+                        aria-haspopup="dialog"
+                        aria-label="View Vector Portrait project">
+
+                    <img src="images/vector-portrait/portrait-final.png"
+                         alt="Vector portrait created in Adobe Illustrator using red, burgundy, and pink">
+
+                </button>
+
+                <div class="gallery-caption">
+
+                    <div>
+                        <span class="gallery-number">
+                            03 / DIGITAL ILLUSTRATION
+                        </span>
+
+                        <h2>Vector Portrait</h2>
+
+                        <p>Adobe Illustrator · Vector Art</p>
+                    </div>
+
+                    <button type="button"
+                            class="gallery-arrow"
+                            data-project="portrait"
+                            aria-haspopup="dialog"
+                            aria-label="Open Vector Portrait">
+                        ↗
+                    </button>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- PROJECT DETAILS WINDOW -->
+
+        <dialog class="project-dialog"
+                id="projectDialog"
+                aria-labelledby="dialogTitle">
+
+            <div class="dialog-layout">
+
+                <div class="dialog-header">
+
+                    <p class="eyebrow" id="dialogCategory">
+                        CREATIVE PROJECT
+                    </p>
+
+                    <button type="button"
+                            class="close-dialog"
+                            id="closeDialog"
+                            aria-label="Close project">
+                        &times;
+                    </button>
+
+                </div>
+
+                <h2 id="dialogTitle">Project</h2>
+
+                <p class="dialog-tools"
+                   id="dialogTools"></p>
+
+                <div class="dialog-description"
+                     id="dialogDescription"></div>
+
+                <h3 class="dialog-gallery-title"
+                    id="galleryTitle">
+                    Project <em>gallery.</em>
+                </h3>
+
+                <div class="dialog-gallery"
+                     id="dialogGallery"></div>
+
+                <div class="dialog-footer">
+
+                    <button type="button"
+                            class="back-button"
+                            id="backToGallery">
+                        &larr; Back to Projects
+                    </button>
+
+                </div>
+
+            </div>
+
+        </dialog>
+
+        <!-- ENLARGED IMAGE WINDOW -->
+
+        <dialog class="image-dialog"
+                id="imageDialog"
+                aria-label="Enlarged project image">
+
+            <div class="image-dialog-content">
+
+                <div class="image-dialog-header">
+
+                    <p id="imageCaption"></p>
+
+                    <button type="button"
+                            class="close-image"
+                            id="closeImage"
+                            aria-label="Close enlarged image">
+                        &times;
+                    </button>
+
+                </div>
+
+                <img id="largeImage"
+                     alt="">
+
+            </div>
+
+        </dialog>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+        <p>CREATIVE PORTFOLIO / WEB110 FINAL PROJECT</p>
+        <p>DESIGN & DEVELOPMENT</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+    "use strict";
+
+    // PROJECT CONTENT
+
+    const projects = {
+
+        // PROJECT 01: ARTEVIVA STUDIO
+
+        arteviva: {
+
+            category: "01 / BRANDING & WEB DESIGN",
+
+            title: "ArteViva Studio",
+
+            tools: "Adobe Illustrator · WordPress · Web Design",
+
+            description: [
+                {
+                    heading: "The Project",
+                    text: `ArteViva Studio is a fictional painting
+                    studio I created for my web design class.
+                    The goal was to build a welcoming website
+                    where visitors could learn about its classes,
+                    services, and creative events.`
+                },
+
+                {
+                    heading: "My Creative Process",
+                    text: `I created the logo in Adobe Illustrator
+                    using the letter A, a paintbrush, and leaves.
+
+                    Then I built the website using WordPress.
+                    I chose a theme and customized the colors,
+                    fonts, images, and layout.
+
+                    I organized pages such as Home, About Us,
+                    Classes & Services, News & Events,
+                    and Contact Us.
+
+                    I also used WPForms for the contact form
+                    and Yoast SEO to improve the content.`
+                },
+
+                {
+                    heading: "What I Learned",
+                    text: `This project helped me understand
+                    how graphic design and web development
+                    can work together.
+
+                    I learned how to maintain a consistent
+                    visual identity and organize website
+                    content using WordPress.`
+                }
+            ],
+
+            images: [
+                {
+                    src: "images/arteviva/arteviva-home.webp",
+                    alt: "ArteViva Studio homepage",
+                    caption: "Website Homepage"
+                },
+
+                {
+                    src: "images/arteviva/arteviva-services.webp",
+                    alt: "ArteViva Studio Classes and Services page",
+                    caption: "Classes & Services"
+                },
+
+                {
+                    src: "images/arteviva/arteviva-events.webp",
+                    alt: "ArteViva Studio News and Events page",
+                    caption: "News & Events"
+                },
+
+                {
+                    src: "images/arteviva/arteviva-wordpress.webp",
+                    alt: "WordPress dashboard showing website pages",
+                    caption: "WordPress Dashboard"
+                }
+            ]
+        },
+
+        // PROJECT 02: SOCIAL MEDIA CAMPAIGN
+
+        social: {
+
+            category: "02 / GRAPHIC DESIGN",
+
+            title: "Social Media Campaign",
+
+            tools: "Adobe Illustrator · Instagram Design · Campaign Planning",
+
+            description: [
+                {
+                    heading: "The Project",
+                    text: `For this project, I planned a 14-day
+                    Instagram campaign for ArteViva Studio.
+                    My goal was to make the studio more
+                    recognizable, promote its services,
+                    and keep the Instagram page active.`
+                },
+
+                {
+                    heading: "My Creative Process",
+                    text: `I created 14 different Instagram
+                    mockups using Adobe Illustrator.
+
+                    I designed promotional, informative,
+                    and interactive posts, working with
+                    photographs, typography, colors,
+                    and different layouts.
+
+                    I also prepared captions, hashtags,
+                    calls to action, and a posting schedule.
+
+                    I wanted the posts to look different
+                    while maintaining the same visual
+                    identity for ArteViva Studio.`
+                },
+
+                {
+                    heading: "What I Learned",
+                    text: `This project helped me understand
+                    how graphic design can be used for
+                    social media communication.
+
+                    I learned how to plan a campaign
+                    and create different types of content
+                    that work together.`
+                }
+            ],
+
+            images: [
+                {
+                    src: "images/social-media/social-behind-the-canvas.webp",
+                    alt: "Behind the Canvas Instagram post",
+                    caption: "01 / Behind the Canvas"
+                },
+
+                {
+                    src: "images/social-media/social-art-supplies.webp",
+                    alt: "Art Supplies promotional post",
+                    caption: "02 / Art Supplies"
+                },
+
+                {
+                    src: "images/social-media/social-testimonial.webp",
+                    alt: "Art Through Your Eyes testimonial post",
+                    caption: "03 / Art Through Your Eyes"
+                },
+
+                {
+                    src: "images/social-media/social-voices-in-color.webp",
+                    alt: "Voices in Color exhibition announcement",
+                    caption: "04 / Voices in Color"
+                },
+
+                {
+                    src: "images/social-media/social-faq.webp",
+                    alt: "Frequently Asked Questions Instagram post",
+                    caption: "05 / Frequently Asked Questions"
+                },
+
+                {
+                    src: "images/social-media/social-christmas.webp",
+                    alt: "ArteViva Studio Christmas greeting",
+                    caption: "06 / Holiday Post"
+                }
+            ]
+        },
+
+        // PROJECT 03: VECTOR PORTRAIT
+
+        portrait: {
+
+            category: "03 / DIGITAL ILLUSTRATION",
+
+            title: "Vector Portrait",
+
+            tools: "Adobe Illustrator · Pen Tool · Vector Illustration",
+
+            description: [
+                {
+                    heading: "The Project",
+                    text: `For this project, I created a vector
+                    portrait based on a reference photograph.
+
+                    Instead of using natural skin tones,
+                    I chose an alternative color palette
+                    with red, burgundy, pink, and black.`
+                },
+
+                {
+                    heading: "My Creative Process",
+                    text: `I used the Pen Tool in Adobe Illustrator
+                    to trace the main shapes and details
+                    of the portrait.
+
+                    I created a custom color palette
+                    with different shades, from deep black
+                    and dark burgundy to warm red
+                    and light rose.
+
+                    I organized my work into separate layers
+                    for the face, hair, eyes, clothing,
+                    hands, tattoos, and shadows.
+
+                    This helped me edit each part
+                    of the illustration more easily.`
+                },
+
+                {
+                    heading: "What I Learned",
+                    text: `I learned how to use the Pen Tool
+                    to create precise vector shapes.
+
+                    I also practiced working with layers
+                    and using color values to create
+                    highlights, shadows, and depth.
+
+                    This project helped me understand
+                    how to simplify a photograph into
+                    a vector illustration while keeping
+                    important details.`
+                }
+            ],
+
+            images: [
+                {
+                    src: "images/vector-portrait/portrait-final.png",
+                    alt: "Finished vector portrait in red, burgundy, pink, and black",
+                    caption: "01 / Final Vector Portrait"
+                },
+
+                {
+                    src: "images/vector-portrait/portrait-reference.png",
+                    alt: "Reference photograph next to the vector portrait and Illustrator workspace",
+                    caption: "02 / Reference & Vector Comparison"
+                },
+
+                {
+                    src: "images/vector-portrait/portrait-process.png",
+                    alt: "Adobe Illustrator Pen Tool, custom color palette, and organized layers",
+                    caption: "03 / Creative Tools & Process"
+                }
+            ]
+        }
+    };
+
+    // DIALOG ELEMENTS
+
+    const projectDialog =
+        document.getElementById("projectDialog");
+
+    const imageDialog =
+        document.getElementById("imageDialog");
+
+    const dialogTitle =
+        document.getElementById("dialogTitle");
+
+    const dialogCategory =
+        document.getElementById("dialogCategory");
+
+    const dialogTools =
+        document.getElementById("dialogTools");
+
+    const dialogDescription =
+        document.getElementById("dialogDescription");
+
+    const dialogGallery =
+        document.getElementById("dialogGallery");
+
+    const galleryTitle =
+        document.getElementById("galleryTitle");
+
+    const largeImage =
+        document.getElementById("largeImage");
+
+    const imageCaption =
+        document.getElementById("imageCaption");
+
+    // OPEN PROJECT
+
+    function openProject(projectName) {
+
+        const project = projects[projectName];
+
+        if (!project) {
+            return;
+        }
+
+        dialogTitle.textContent = project.title;
+        dialogCategory.textContent = project.category;
+        dialogTools.textContent = project.tools;
+
+        dialogDescription.replaceChildren();
+        dialogGallery.replaceChildren();
+
+        // CREATE PROJECT DESCRIPTION
+
+        project.description.forEach(section => {
+
+            const container =
+                document.createElement("section");
+
+            container.className = "dialog-text-section";
+
+            const heading =
+                document.createElement("h3");
+
+            heading.textContent = section.heading;
+
+            const paragraph =
+                document.createElement("p");
+
+            paragraph.textContent = section.text;
+
+            container.appendChild(heading);
+            container.appendChild(paragraph);
+
+            dialogDescription.appendChild(container);
+        });
+
+        // CREATE IMAGE GALLERY
+
+        galleryTitle.hidden = project.images.length === 0;
+
+        if (project.images.length === 0) {
+
+            const message =
+                document.createElement("p");
+
+            message.className = "gallery-coming-soon";
+
+            message.textContent =
+                "Project images will be added soon.";
+
+            dialogGallery.appendChild(message);
+
+        } else {
+
+            project.images.forEach(item => {
+
+                const figure =
+                    document.createElement("figure");
+
+                const button =
+                    document.createElement("button");
+
+                button.type = "button";
+                button.className = "project-image-button";
+
+                button.setAttribute(
+                    "aria-label",
+                    "Enlarge " + item.caption
+                );
+
+                const image =
+                    document.createElement("img");
+
+                image.src = item.src;
+                image.alt = item.alt;
+                image.loading = "lazy";
+
+                const caption =
+                    document.createElement("figcaption");
+
+                caption.textContent = item.caption;
+
+                button.appendChild(image);
+
+                button.addEventListener("click", () => {
+                    openImage(item);
+                });
+
+                figure.appendChild(button);
+                figure.appendChild(caption);
+
+                dialogGallery.appendChild(figure);
+            });
+        }
+
+        projectDialog.showModal();
+        projectDialog.scrollTop = 0;
+    }
+
+    // ENLARGE IMAGE
+
+    function openImage(item) {
+
+        largeImage.src = item.src;
+        largeImage.alt = item.alt;
+
+        imageCaption.textContent = item.caption;
+
+        imageDialog.showModal();
+    }
+
+    // OPEN PROJECT BUTTONS
+
+    document.querySelectorAll("[data-project]")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+                openProject(button.dataset.project);
+            });
+        });
+
+    // CLOSE PROJECT WINDOW
+
+    document.getElementById("closeDialog")
+        .addEventListener("click", () => {
+            projectDialog.close();
+        });
+
+    document.getElementById("backToGallery")
+        .addEventListener("click", () => {
+            projectDialog.close();
+        });
+
+    // CLOSE ENLARGED IMAGE
+
+    document.getElementById("closeImage")
+        .addEventListener("click", () => {
+            imageDialog.close();
+        });
+
+    // CLICK OUTSIDE TO CLOSE
+
+    projectDialog.addEventListener("click", event => {
+
+        if (event.target === projectDialog) {
+            projectDialog.close();
+        }
+    });
+
+    imageDialog.addEventListener("click", event => {
+
+        if (event.target === imageDialog) {
+            imageDialog.close();
+        }
+    });
+
+    </script>
+
+</body>
+</html>
